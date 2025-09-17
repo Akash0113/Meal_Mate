@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Failed</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'delivery/css/styles.css' %}">
+</head>
+<body>
+    <div class="container" style="text-align: center;">
+        <h1 style="color: #F44336;">LOGIN FAILED!</h1>
+        <p>The credentials you provided are incorrect. Please try again.</p>
+        <a href="{% url 'signin_page' %}" class="btn" style="margin-top: 1rem;">Try Again</a>
+    </div>
+</body>
+</html>

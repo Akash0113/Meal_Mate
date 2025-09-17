@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ restaurant.name }} - Menu</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'delivery/css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Welcome, {{username}}</h2>
+            <a href="{% url 'show_cart_page' username %}" class="btn">View Cart 🛒</a>
+        </div>
+        
+        <h1>Menu for {{ restaurant.name }}</h1>
+        <h3>Cuisine: {{ restaurant.cuisine }}</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in menu_items %}
+                <tr>
+                    <td>
+                        <img src="{{ item.picture }}" alt="{{ item.name }}" width="100">
+                    </td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td>
+                        {% if item.is_veg %}
+                            <span style="color: #4CAF50;">● Veg</span>
+                        {% else %}
+                            <span style="color: #F44336;">● Non-Veg</span>
+                        {% endif %}
+                    </td> 
+                    <td>
+                        <form method="POST" action="{% url 'add_to_cart' item.id username %}" style="margin: 0;">
+                            {% csrf_token %}
+                            <button type="submit">Add to cart</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center;">No menu items yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

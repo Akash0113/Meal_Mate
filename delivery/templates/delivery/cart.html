@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'delivery/css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, {{ username }}</h2>
+        <h1>Your Cart</h1>
+
+        {% if items %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td><img src="{{ item.picture }}" alt="{{ item.name }}" width="100"></td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>₹{{ item.price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3 style="text-align: right; margin-top: 1.5rem;">Total Price: ₹{{ total_price }}</h3>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+             <a href="{% if items %}{% url 'customer_menu' items.0.restaurant.id username %}{% else %}/{% endif %}">← Back to Menu</a>
+             <form method="GET" action="{% url 'checkout' username %}" style="margin: 0;">
+                <button type="submit">Proceed to Checkout</button>
+            </form>
+        </div>
+       
+        {% else %}
+        <p>Your cart is empty!</p>
+        <a href="/" class="btn" style="margin-top: 1rem;">Back to Home</a>
+        {% endif %}
+    </div>
+</body>
+</html>

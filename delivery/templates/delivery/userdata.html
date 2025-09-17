@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'delivery/css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>User Profile</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Info</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Username</td>
+                    <td>{{username}}</td>
+                </tr>
+                <tr>
+                    <td>Password</td>
+                    <td>{{password}} (Stored securely)</td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td>{{email}}</td>
+                </tr>
+                <tr>
+                    <td>Mobile</td>
+                    <td>{{mobile}}</td>
+                </tr>
+                <tr>
+                    <td>Address</td>
+                    <td>{{address}}</td>
+                </tr>
+            </tbody>
+        </table>
+         <a href="{% url 'signin_page' %}" class="btn" style="margin-top: 2rem;">Go to Sign In</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Menu Item</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'delivery/css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>Update Menu Item</h2>
+        <form method="POST" action="{% url 'update_menuItem' item.id %}">
+            {% csrf_token %}
+            <label for="name">Item Name:</label>
+            <input type="text" id="name" name="name" value="{{item.name}}" required>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required rows="4">{{item.description | striptags}}</textarea>
+
+            <label for="price">Price:</label>
+            <input type="number" id="price" name="price" step="0.01" value="{{item.price}}" required>
+
+            <label for="picture">Image URL:</label>
+            <input type="url" id="picture" name="picture" value="{{item.picture}}">
+
+            <label for="is_veg" style="display: inline-block; margin-right: 10px;">Vegetarian:</label>
+            <input type="checkbox" id="is_veg" name="is_veg" {% if item.is_veg %}checked{% endif %} style="width: auto;">
+            <br><br>
+
+            <button type="submit">Update Item</button>
+        </form>
+    </div>
+</body>
+</html>

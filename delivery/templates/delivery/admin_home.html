@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Home</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'delivery/css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome ADMIN!</h1>
+        <p>Manage your restaurants and offerings from this dashboard.</p>
+        <div class="action-links" style="margin-top: 2rem;">
+            <a href="{% url 'add_restaurant_page' %}" class="btn">Add New Restaurant</a>
+            <a href="{% url 'show_restaurant_page' %}" class="btn">Show All Restaurants</a>
+        </div>
+    </div>
+</body>
+</html>
